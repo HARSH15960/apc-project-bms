@@ -13,10 +13,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Staff UI - handles staff interface and operations
- * Provides menu and functionality for staff users
- */
 public class StaffUI {
 
     private final Scanner scanner;
@@ -33,9 +29,6 @@ public class StaffUI {
         this.customerService = new CustomerService();
     }
 
-    /**
-     * Show staff login screen
-     */
     public void showLoginScreen() {
         System.out.print("Enter Staff Code: ");
         String staffCode = scanner.nextLine().trim();
@@ -43,15 +36,14 @@ public class StaffUI {
         System.out.print("Enter Password: ");
         String password = scanner.nextLine().trim();
 
-        // Authenticate staff
         loggedInStaff = authService.authenticateStaff(staffCode, password);
 
         if (loggedInStaff != null) {
-            System.out.println("\n✅ Staff login successful!");
+            System.out.println("\nStaff login successful!");
             System.out.println("Welcome, " + loggedInStaff.getFullName() + "!");
             showStaffMenu();
         } else {
-            System.out.println("\n❌ Login failed. Invalid staff code or password.");
+            System.out.println("\nLogin failed. Invalid staff code or password.");
             System.out.print("Would you like to try again? (y/n): ");
             String retry = scanner.nextLine().trim().toLowerCase();
             if (retry.equals("y") || retry.equals("yes")) {
@@ -60,9 +52,6 @@ public class StaffUI {
         }
     }
 
-    /**
-     * Show staff main menu
-     */
     private void showStaffMenu() {
         while (loggedInStaff != null) {
             try {
@@ -107,11 +96,11 @@ public class StaffUI {
                         viewActiveCustomers();
                         break;
                     case "8":
-                        System.out.println("\n👋 Staff logging out...");
+                        System.out.println("\nStaff logging out...");
                         loggedInStaff = null;
                         return;
                     default:
-                        System.out.println("❌ Invalid option. Please select 1-8.");
+                        System.out.println("Invalid option. Please select 1-8.");
                 }
 
             } catch (Exception e) {
@@ -121,11 +110,8 @@ public class StaffUI {
         }
     }
 
-    /**
-     * Create new customer account
-     */
     private void createNewCustomerAccount() {
-        System.out.println("\n➕ CREATE NEW CUSTOMER ACCOUNT");
+        System.out.println("\nCREATE NEW CUSTOMER ACCOUNT");
         System.out.println("════════════════════════════════════════════");
 
         System.out.print("Enter full name: ");
@@ -153,12 +139,11 @@ public class StaffUI {
         String confirmPin = scanner.nextLine().trim();
 
         if (!pin.equals(confirmPin)) {
-            System.out.println("❌ PIN and confirmation PIN do not match.");
+            System.out.println("PIN and confirmation PIN do not match.");
             return;
         }
 
-        // Display summary for confirmation
-        System.out.println("\n📋 ACCOUNT CREATION SUMMARY");
+        System.out.println("\nACCOUNT CREATION SUMMARY");
         System.out.println("════════════════════════════════════════════");
         System.out.println("Full Name: " + fullName);
         System.out.println("Email: " + email);
@@ -177,31 +162,24 @@ public class StaffUI {
                     loggedInStaff.getBranchCode(), pin, loggedInStaff.getId());
 
             if (newCustomer != null) {
-                System.out.println("\n✅ Customer account created successfully!");
-                System.out.println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-                System.out.println("🎉 ACCOUNT DETAILS");
-                System.out.println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+                System.out.println("\nCustomer account created successfully!");
+                System.out.println("ACCOUNT DETAILS");
                 System.out.println("Account Number: " + newCustomer.getAccountNumber());
                 System.out.println("Account Holder: " + newCustomer.getFullName());
                 System.out.println("Account Type: " + newCustomer.getAccountType());
                 System.out.println("Initial Balance: ₹" + newCustomer.getBalance());
-                System.out.println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-                System.out.println("⚠️  Please note down the account number and PIN!");
             } else {
-                System.out.println("\n❌ Failed to create customer account. Please check the details and try again.");
+                System.out.println("\nFailed to create customer account. Please check the details and try again.");
             }
         } else {
-            System.out.println("\n🚫 Account creation cancelled.");
+            System.out.println("\nAccount creation cancelled.");
         }
 
         BankingApp.pressEnterToContinue();
     }
 
-    /**
-     * Search customer menu (account number / name / email)
-     */
     private void searchCustomerMenu() {
-        System.out.println("\n🔍 SEARCH CUSTOMER");
+        System.out.println("\nSEARCH CUSTOMER");
         System.out.println("═══════════════════════════════════════════");
         System.out.println("1. Search by Account Number");
         System.out.println("2. Search by Name");
@@ -222,16 +200,13 @@ public class StaffUI {
                 searchByEmail();
                 break;
             default:
-                System.out.println("❌ Invalid option.");
+                System.out.println("Invalid option.");
         }
         BankingApp.pressEnterToContinue();
     }
 
-    /**
-     * Handle deposit to customer account by staff
-     */
     private void handleCustomerDeposit() {
-        System.out.println("\n💰 DEPOSIT TO CUSTOMER ACCOUNT");
+        System.out.println("\nDEPOSIT TO CUSTOMER ACCOUNT");
         System.out.println("════════════════════════════════════════════");
 
         System.out.print("Enter customer account number: ");
@@ -239,7 +214,7 @@ public class StaffUI {
 
         Customer customer = customerService.getCustomerByAccountNumber(accountNumber);
         if (customer == null || !customer.isActive()) {
-            System.out.println("❌ Customer account not found or inactive.");
+            System.out.println("Customer account not found or inactive.");
             return;
         }
 
@@ -251,7 +226,7 @@ public class StaffUI {
 
         BigDecimal amount = ValidationUtil.parseAndValidateAmount(amountStr);
         if (amount == null) {
-            System.out.println("❌ Invalid amount.");
+            System.out.println("Invalid amount.");
             return;
         }
 
@@ -268,22 +243,19 @@ public class StaffUI {
             boolean success = bankingService.deposit(accountNumber, amount, loggedInStaff.getStaffCode(), remarks);
 
             if (success) {
-                System.out.println("\n✅ Deposit successful!");
+                System.out.println("\nDeposit successful!");
                 BigDecimal newBalance = bankingService.getAccountBalance(accountNumber);
                 System.out.println("New Balance: ₹" + newBalance);
             } else {
-                System.out.println("\n❌ Deposit failed.");
+                System.out.println("\nDeposit failed.");
             }
         }
 
         BankingApp.pressEnterToContinue();
     }
 
-    /**
-     * Handle withdrawal from customer account by staff
-     */
     private void handleCustomerWithdrawal() {
-        System.out.println("\n💸 WITHDRAW FROM CUSTOMER ACCOUNT");
+        System.out.println("\nWITHDRAW FROM CUSTOMER ACCOUNT");
         System.out.println("════════════════════════════════════════════");
 
         System.out.print("Enter customer account number: ");
@@ -291,7 +263,7 @@ public class StaffUI {
 
         Customer customer = customerService.getCustomerByAccountNumber(accountNumber);
         if (customer == null || !customer.isActive()) {
-            System.out.println("❌ Customer account not found or inactive.");
+            System.out.println("Customer account not found or inactive.");
             return;
         }
 
@@ -303,7 +275,7 @@ public class StaffUI {
 
         BigDecimal amount = ValidationUtil.parseAndValidateAmount(amountStr);
         if (amount == null) {
-            System.out.println("❌ Invalid amount.");
+            System.out.println("Invalid amount.");
             return;
         }
 
@@ -320,27 +292,24 @@ public class StaffUI {
             boolean success = bankingService.withdraw(accountNumber, amount, loggedInStaff.getStaffCode(), remarks);
 
             if (success) {
-                System.out.println("\n✅ Withdrawal successful!");
+                System.out.println("\nWithdrawal successful!");
                 BigDecimal newBalance = bankingService.getAccountBalance(accountNumber);
                 System.out.println("New Balance: ₹" + newBalance);
             } else {
-                System.out.println("\n❌ Withdrawal failed.");
+                System.out.println("\nWithdrawal failed.");
             }
         }
 
         BankingApp.pressEnterToContinue();
     }
 
-    /**
-     * View customer transaction history
-     */
     private void viewCustomerTransactionHistory() {
         System.out.print("Enter customer account number: ");
         String accountNumber = scanner.nextLine().trim().toUpperCase();
 
         Customer customer = customerService.getCustomerByAccountNumber(accountNumber);
         if (customer == null) {
-            System.out.println("❌ Customer not found.");
+            System.out.println("Customer not found.");
             return;
         }
 
@@ -353,18 +322,15 @@ public class StaffUI {
                 limit = Integer.parseInt(limitStr);
             }
         } catch (NumberFormatException e) {
-            System.out.println("❌ Invalid number. Showing all transactions.");
+            System.out.println("Invalid number. Showing all transactions.");
         }
 
         List<Transaction> transactions = customerService.getCustomerTransactionHistory(accountNumber, limit);
         displayTransactionHistory(transactions, customer.getFullName());
     }
 
-    /**
-     * Display transaction history in formatted table
-     */
     private void displayTransactionHistory(List<Transaction> transactions, String customerName) {
-        System.out.println("\n📊 TRANSACTION HISTORY - " + customerName);
+        System.out.println("\nTRANSACTION HISTORY - " + customerName);
         System.out.println("═══════════════════════════════════════════════════════════════════════════════════");
 
         if (transactions.isEmpty()) {
@@ -399,16 +365,13 @@ public class StaffUI {
         BankingApp.pressEnterToContinue();
     }
 
-    /**
-     * Update customer details
-     */
     private void updateCustomerDetails() {
         System.out.print("Enter customer account number: ");
         String accountNumber = scanner.nextLine().trim().toUpperCase();
 
         Customer customer = customerService.getCustomerByAccountNumber(accountNumber);
         if (customer == null) {
-            System.out.println("❌ Customer not found.");
+            System.out.println("Customer not found.");
             return;
         }
 
@@ -448,18 +411,15 @@ public class StaffUI {
             boolean success = customerService.updateCustomer(customer);
 
             if (success) {
-                System.out.println("\n✅ Customer details updated successfully!");
+                System.out.println("\nCustomer details updated successfully!");
             } else {
-                System.out.println("\n❌ Failed to update customer details.");
+                System.out.println("\nFailed to update customer details.");
             }
         }
 
         BankingApp.pressEnterToContinue();
     }
 
-    /**
-     * Search by account number
-     */
     private void searchByAccountNumber() {
         System.out.print("Enter account number: ");
         String accountNumber = scanner.nextLine().trim().toUpperCase();
@@ -468,45 +428,36 @@ public class StaffUI {
         if (customer != null) {
             displayCustomerSummary(customer);
         } else {
-            System.out.println("❌ Customer not found.");
+            System.out.println("Customer not found.");
         }
     }
 
-    /**
-     * Search by name
-     */
     private void searchByName() {
         System.out.print("Enter customer name: ");
         String name = scanner.nextLine().trim();
 
         List<Customer> customers = customerService.searchCustomersByName(name);
         if (customers.isEmpty()) {
-            System.out.println("❌ No customers found.");
+            System.out.println("No customers found.");
         } else {
             customers.forEach(this::displayCustomerSummary);
         }
     }
 
-    /**
-     * Search by email
-     */
     private void searchByEmail() {
         System.out.print("Enter customer email: ");
         String email = scanner.nextLine().trim();
 
         List<Customer> customers = customerService.searchCustomersByEmail(email);
         if (customers.isEmpty()) {
-            System.out.println("❌ No customers found.");
+            System.out.println("No customers found.");
         } else {
             customers.forEach(this::displayCustomerSummary);
         }
     }
 
-    /**
-     * View all active customers
-     */
     private void viewActiveCustomers() {
-        System.out.println("\n👥 ACTIVE CUSTOMERS");
+        System.out.println("\nACTIVE CUSTOMERS");
         System.out.println("══════════════════════════════════════════════════════════════════");
 
         List<Customer> customers = customerService.getActiveCustomers();
@@ -533,11 +484,8 @@ public class StaffUI {
         BankingApp.pressEnterToContinue();
     }
 
-    /**
-     * Display customer summary information
-     */
     private void displayCustomerSummary(Customer customer) {
-        System.out.println("\n👤 CUSTOMER SUMMARY");
+        System.out.println("\nCUSTOMER SUMMARY");
         System.out.println("════════════════════════════════════════");
         System.out.println("Account Number: " + customer.getAccountNumber());
         System.out.println("Name: " + customer.getFullName());

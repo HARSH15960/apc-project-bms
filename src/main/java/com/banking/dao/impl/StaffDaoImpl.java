@@ -8,13 +8,9 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Staff DAO implementation - handles database operations for staff
- * Implements all methods defined in StaffDao interface
- */
+
 public class StaffDaoImpl implements StaffDao {
     
-    // SQL queries as constants
     private static final String FIND_BY_STAFF_CODE = 
             "SELECT * FROM staff WHERE staff_code = ?";
     
@@ -210,9 +206,7 @@ public class StaffDaoImpl implements StaffDao {
         return false;
     }
     
-    /**
-     * Helper method to map ResultSet to Staff object
-     */
+  
     private Staff mapResultSetToStaff(ResultSet rs) throws SQLException {
         Staff staff = new Staff();
         staff.setId(rs.getInt("staff_id"));

@@ -10,13 +10,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Transaction DAO implementation - handles database operations for transactions
- * Implements all methods defined in TransactionDao interface
- */
+
 public class TransactionDaoImpl implements TransactionDao {
     
-    // SQL queries as constants
     private static final String CREATE_TRANSACTION = 
             "INSERT INTO transactions (transaction_id, account_number, transaction_type, amount, " +
             "balance_after, to_account_number, remarks, performed_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -215,8 +211,6 @@ public class TransactionDaoImpl implements TransactionDao {
     
     @Override
     public String generateTransactionId() {
-        // Generate transaction ID based on current date and timestamp
-        // Format: TXNYYYYMMDDhhmmssSSS
         LocalDateTime now = LocalDateTime.now();
         return String.format("TXN%04d%02d%02d%02d%02d%02d%03d",
                 now.getYear(),
@@ -264,12 +258,6 @@ public class TransactionDaoImpl implements TransactionDao {
         return null;
     }
     
-    /**
-     * Helper method to map ResultSet to Transaction object
-     * @param rs ResultSet from database query
-     * @return Transaction object
-     * @throws SQLException if database error occurs
-     */
     private Transaction mapResultSetToTransaction(ResultSet rs) throws SQLException {
         Transaction transaction = new Transaction();
         transaction.setTransactionId(rs.getString("transaction_id"));
@@ -281,7 +269,6 @@ public class TransactionDaoImpl implements TransactionDao {
         transaction.setRemarks(rs.getString("remarks"));
         transaction.setPerformedBy(rs.getString("performed_by"));
         
-        // Handle timestamp conversion
         Timestamp transactionDate = rs.getTimestamp("transaction_date");
         if (transactionDate != null) {
             transaction.setTransactionDate(transactionDate.toLocalDateTime());
